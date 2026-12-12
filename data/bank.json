@@ -1,0 +1,755 @@
+[
+ {
+  "id": "b001",
+  "cat": "Genel Kültür",
+  "level": "kolay",
+  "q": "Bir futbol takımı sahaya kaç oyuncuyla çıkar?",
+  "opts": [
+   "9",
+   "11",
+   "12"
+  ],
+  "ans": 1,
+  "fact": "Kaleci dahil her takım sahada 11 oyuncuyla yer alır."
+ },
+ {
+  "id": "b002",
+  "cat": "Genel Kültür",
+  "level": "kolay",
+  "q": "Gökkuşağı geleneksel olarak kaç renkten oluşur?",
+  "opts": [
+   "5",
+   "7",
+   "9"
+  ],
+  "ans": 1,
+  "fact": "Gökkuşağı geleneksel olarak yedi renk olarak sayılır."
+ },
+ {
+  "id": "b003",
+  "cat": "Genel Kültür",
+  "level": "orta",
+  "q": "Bir satranç tahtasında toplam kaç kare vardır?",
+  "opts": [
+   "49",
+   "64",
+   "81"
+  ],
+  "ans": 1,
+  "fact": "Satranç tahtası sekiz sıra ve sekiz sütundan oluşur, yani toplam 64 kare."
+ },
+ {
+  "id": "b004",
+  "cat": "Genel Kültür",
+  "level": "orta",
+  "q": "Standart bir piyanoda kaç tuş bulunur?",
+  "opts": [
+   "76",
+   "88",
+   "101"
+  ],
+  "ans": 1,
+  "fact": "Standart bir piyano 88 tuşa sahiptir."
+ },
+ {
+  "id": "b005",
+  "cat": "Genel Kültür",
+  "level": "zor",
+  "q": "Bir maratonun resmî mesafesi kaç kilometredir?",
+  "opts": [
+   "21,1 km",
+   "42,195 km",
+   "50 km"
+  ],
+  "ans": 1,
+  "fact": "Maraton mesafesi 42,195 kilometre olarak kabul edilir."
+ },
+ {
+  "id": "b006",
+  "cat": "Genel Kültür",
+  "level": "zor",
+  "q": "Nobel Barış Ödülü dışındaki Nobel ödülleri hangi ülkenin başkentinde verilir?",
+  "opts": [
+   "Norveç",
+   "İsveç",
+   "Danimarka"
+  ],
+  "ans": 1,
+  "fact": "Barış Ödülü Oslo'da, diğer ödüller Stockholm'de verilir.",
+  "so": [
+   "Norveç",
+   "İsveç",
+   "Danimarka"
+  ]
+ },
+ {
+  "id": "b007",
+  "cat": "Tarih",
+  "level": "kolay",
+  "q": "Türkiye Cumhuriyeti hangi yılda ilan edildi?",
+  "opts": [
+   "1920",
+   "1923",
+   "1938"
+  ],
+  "ans": 1,
+  "fact": "Cumhuriyet 29 Ekim 1923'te ilan edildi."
+ },
+ {
+  "id": "b008",
+  "cat": "Tarih",
+  "level": "kolay",
+  "q": "İstanbul'u fetheden Osmanlı padişahı kimdir?",
+  "opts": [
+   "Yavuz Sultan Selim",
+   "Fatih Sultan Mehmet",
+   "Kanuni Sultan Süleyman"
+  ],
+  "ans": 1,
+  "fact": "Fatih Sultan Mehmet, İstanbul'u 1453'te fethetti."
+ },
+ {
+  "id": "b009",
+  "cat": "Tarih",
+  "level": "orta",
+  "q": "Malazgirt Savaşı hangi yılda yapıldı?",
+  "opts": [
+   "1071",
+   "1176",
+   "1402"
+  ],
+  "ans": 0,
+  "fact": "Malazgirt Savaşı 1071'de Selçuklular ile Bizans arasında yapıldı."
+ },
+ {
+  "id": "b010",
+  "cat": "Tarih",
+  "level": "orta",
+  "q": "TBMM hangi tarihte açıldı?",
+  "opts": [
+   "19 Mayıs 1919",
+   "23 Nisan 1920",
+   "29 Ekim 1923"
+  ],
+  "ans": 1,
+  "fact": "Türkiye Büyük Millet Meclisi 23 Nisan 1920'de açıldı."
+ },
+ {
+  "id": "b011",
+  "cat": "Tarih",
+  "level": "zor",
+  "q": "Çanakkale Deniz Zaferi hangi tarihte kazanıldı?",
+  "opts": [
+   "18 Mart 1915",
+   "9 Eylül 1922",
+   "29 Mayıs 1453"
+  ],
+  "ans": 0,
+  "fact": "Çanakkale Boğazı'ndaki deniz savaşı 18 Mart 1915'te kazanıldı."
+ },
+ {
+  "id": "b012",
+  "cat": "Tarih",
+  "level": "zor",
+  "q": "Mohaç Meydan Muharebesi hangi yılda yapıldı?",
+  "opts": [
+   "1453",
+   "1526",
+   "1571"
+  ],
+  "ans": 1,
+  "fact": "Kanuni Sultan Süleyman, Mohaç'ta 1526'da Macar ordusunu yendi."
+ },
+ {
+  "id": "b013",
+  "cat": "Dünya Tarihi",
+  "level": "kolay",
+  "q": "1492'de Amerika kıtasına ulaşan denizci kimdir?",
+  "opts": [
+   "Kristof Kolomb",
+   "Vasco da Gama",
+   "Macellan"
+  ],
+  "ans": 0,
+  "fact": "Kristof Kolomb, 1492'de Karayipler'e ulaştı."
+ },
+ {
+  "id": "b014",
+  "cat": "Dünya Tarihi",
+  "level": "kolay",
+  "q": "Berlin Duvarı hangi yılda yıkıldı?",
+  "opts": [
+   "1961",
+   "1989",
+   "1991"
+  ],
+  "ans": 1,
+  "fact": "Berlin Duvarı 1961'de inşa edildi ve 1989'da yıkıldı."
+ },
+ {
+  "id": "b015",
+  "cat": "Dünya Tarihi",
+  "level": "orta",
+  "q": "İkinci Dünya Savaşı hangi yılda sona erdi?",
+  "opts": [
+   "1939",
+   "1945",
+   "1950"
+  ],
+  "ans": 1,
+  "fact": "İkinci Dünya Savaşı 1945'te sona erdi."
+ },
+ {
+  "id": "b016",
+  "cat": "Dünya Tarihi",
+  "level": "orta",
+  "q": "Fransız Devrimi hangi yılda başladı?",
+  "opts": [
+   "1789",
+   "1815",
+   "1848"
+  ],
+  "ans": 0,
+  "fact": "Fransız Devrimi, 1789'da Bastille'in alınmasıyla simgelendi."
+ },
+ {
+  "id": "b017",
+  "cat": "Dünya Tarihi",
+  "level": "zor",
+  "q": "Batı Roma İmparatorluğu hangi yılda yıkıldı?",
+  "opts": [
+   "395",
+   "476",
+   "1453"
+  ],
+  "ans": 1,
+  "fact": "Batı Roma İmparatorluğu, 476'da son imparatorun tahttan indirilmesiyle sona erdi."
+ },
+ {
+  "id": "b018",
+  "cat": "Dünya Tarihi",
+  "level": "zor",
+  "q": "Magna Carta hangi ülkede imzalandı?",
+  "opts": [
+   "Fransa",
+   "İngiltere",
+   "İspanya"
+  ],
+  "ans": 1,
+  "fact": "Magna Carta, 1215'te İngiltere Kralı John tarafından mühürlendi."
+ },
+ {
+  "id": "b019",
+  "cat": "Coğrafya",
+  "level": "kolay",
+  "q": "Dünyanın en büyük okyanusu hangisidir?",
+  "opts": [
+   "Atlas Okyanusu",
+   "Hint Okyanusu",
+   "Pasifik Okyanusu"
+  ],
+  "ans": 2,
+  "fact": "Pasifik Okyanusu, Dünya yüzeyinin yaklaşık üçte birini kaplar."
+ },
+ {
+  "id": "b020",
+  "cat": "Coğrafya",
+  "level": "kolay",
+  "q": "Türkiye'nin başkenti neresidir?",
+  "opts": [
+   "İstanbul",
+   "Ankara",
+   "İzmir"
+  ],
+  "ans": 1,
+  "fact": "Ankara, 1923'ten beri Türkiye'nin başkentidir."
+ },
+ {
+  "id": "b021",
+  "cat": "Coğrafya",
+  "level": "orta",
+  "q": "Avustralya'nın başkenti neresidir?",
+  "opts": [
+   "Sidney",
+   "Melbourne",
+   "Canberra"
+  ],
+  "ans": 2,
+  "fact": "Canberra, Sidney ile Melbourne arasında kurulmuş planlı bir şehirdir."
+ },
+ {
+  "id": "b022",
+  "cat": "Coğrafya",
+  "level": "orta",
+  "q": "Türkiye'nin en yüksek dağı hangisidir?",
+  "opts": [
+   "Erciyes",
+   "Ağrı Dağı",
+   "Uludağ"
+  ],
+  "ans": 1,
+  "fact": "Ağrı Dağı yaklaşık 5137 metre yüksekliğindedir."
+ },
+ {
+  "id": "b023",
+  "cat": "Coğrafya",
+  "level": "zor",
+  "q": "Dünyanın en derin gölü hangisidir?",
+  "opts": [
+   "Victoria Gölü",
+   "Baykal Gölü",
+   "Superior Gölü"
+  ],
+  "ans": 1,
+  "fact": "Rusya'daki Baykal Gölü, yaklaşık 1640 metre derinliğiyle en derin göldür."
+ },
+ {
+  "id": "b024",
+  "cat": "Coğrafya",
+  "level": "zor",
+  "q": "Nil Nehri hangi denize dökülür?",
+  "opts": [
+   "Kızıldeniz",
+   "Akdeniz",
+   "Karadeniz"
+  ],
+  "ans": 1,
+  "fact": "Nil Nehri, Mısır'ın kuzeyinde Akdeniz'e ulaşır."
+ },
+ {
+  "id": "b025",
+  "cat": "Bilim",
+  "level": "kolay",
+  "q": "Suyun kimyasal formülü nedir?",
+  "opts": [
+   "CO2",
+   "H2O",
+   "O2"
+  ],
+  "ans": 1,
+  "fact": "Su, iki hidrojen ve bir oksijen atomundan oluşur.",
+  "so": [
+   "Ce O iki",
+   "Hidrojen iki O",
+   "O iki"
+  ]
+ },
+ {
+  "id": "b026",
+  "cat": "Bilim",
+  "level": "kolay",
+  "q": "İnsan kalbi kaç odacıktan oluşur?",
+  "opts": [
+   "2",
+   "3",
+   "4"
+  ],
+  "ans": 2,
+  "fact": "İnsan kalbi iki kulakçık ve iki karıncıktan oluşur."
+ },
+ {
+  "id": "b027",
+  "cat": "Bilim",
+  "level": "orta",
+  "q": "Işığın boşluktaki hızı yaklaşık saniyede kaç kilometredir?",
+  "opts": [
+   "30.000 km",
+   "300.000 km",
+   "3.000.000 km"
+  ],
+  "ans": 1,
+  "fact": "Işık saniyede yaklaşık 300 bin kilometre yol alır."
+ },
+ {
+  "id": "b028",
+  "cat": "Bilim",
+  "level": "orta",
+  "q": "Periyodik tabloda Au sembolü hangi elementi gösterir?",
+  "opts": [
+   "Gümüş",
+   "Altın",
+   "Alüminyum"
+  ],
+  "ans": 1,
+  "fact": "Au, Latince aurum kelimesinden gelir ve altını gösterir.",
+  "sq": "Periyodik tabloda a u sembolü hangi elementi gösterir?"
+ },
+ {
+  "id": "b029",
+  "cat": "Bilim",
+  "level": "zor",
+  "q": "Işık, Güneş'ten Dünya'ya yaklaşık kaç dakikada ulaşır?",
+  "opts": [
+   "4 dakika",
+   "8 dakika",
+   "18 dakika"
+  ],
+  "ans": 1,
+  "fact": "Işık, Güneş'ten Dünya'ya yaklaşık 8 dakika 20 saniyede ulaşır."
+ },
+ {
+  "id": "b030",
+  "cat": "Bilim",
+  "level": "zor",
+  "q": "Mutlak sıfır noktası kaç santigrat derecedir?",
+  "opts": [
+   "−100 °C",
+   "−273,15 °C",
+   "−373,15 °C"
+  ],
+  "ans": 1,
+  "fact": "Mutlak sıfır, yaklaşık eksi 273,15 santigrat derecedir."
+ },
+ {
+  "id": "b031",
+  "cat": "Teknoloji",
+  "level": "kolay",
+  "q": "iPhone'u hangi şirket üretir?",
+  "opts": [
+   "Samsung",
+   "Apple",
+   "Sony"
+  ],
+  "ans": 1,
+  "fact": "iPhone, Apple tarafından 2007'de tanıtıldı."
+ },
+ {
+  "id": "b032",
+  "cat": "Teknoloji",
+  "level": "kolay",
+  "q": "Bilgisayarda ekranda fareyle gezdirdiğimiz küçük işarete ne ad verilir?",
+  "opts": [
+   "İmleç",
+   "Klavye",
+   "Yazıcı"
+  ],
+  "ans": 0,
+  "fact": "İmleç, farenin ekrandaki hareketini gösteren işarettir."
+ },
+ {
+  "id": "b033",
+  "cat": "Teknoloji",
+  "level": "orta",
+  "q": "Bilgisayarlarda 1 bayt kaç bitten oluşur?",
+  "opts": [
+   "4",
+   "8",
+   "16"
+  ],
+  "ans": 1,
+  "fact": "Bir bayt sekiz bitten oluşur."
+ },
+ {
+  "id": "b034",
+  "cat": "Teknoloji",
+  "level": "orta",
+  "q": "Android işletim sistemini hangi şirket geliştirmektedir?",
+  "opts": [
+   "Microsoft",
+   "Google",
+   "Nokia"
+  ],
+  "ans": 1,
+  "fact": "Android, Google tarafından geliştirilir; ilk telefonu 2008'de çıktı."
+ },
+ {
+  "id": "b035",
+  "cat": "Teknoloji",
+  "level": "zor",
+  "q": "İnternetin atası sayılan ARPANET hangi ülkede geliştirildi?",
+  "opts": [
+   "İngiltere",
+   "ABD",
+   "Japonya"
+  ],
+  "ans": 1,
+  "fact": "ARPANET, 1969'da ABD'de ilk bağlantısını kurdu."
+ },
+ {
+  "id": "b036",
+  "cat": "Teknoloji",
+  "level": "zor",
+  "q": "İkili sayı sisteminde 1010 sayısı ondalık sistemde kaça eşittir?",
+  "opts": [
+   "8",
+   "10",
+   "12"
+  ],
+  "ans": 1,
+  "fact": "İkili 1010, sekiz artı iki, yani on eder.",
+  "sq": "İkili sayı sisteminde bir sıfır bir sıfır sayısı ondalık sistemde kaça eşittir?"
+ },
+ {
+  "id": "b037",
+  "cat": "Uzay",
+  "level": "kolay",
+  "q": "Güneş Sistemi'nin en büyük gezegeni hangisidir?",
+  "opts": [
+   "Satürn",
+   "Jüpiter",
+   "Neptün"
+  ],
+  "ans": 1,
+  "fact": "Jüpiter, diğer tüm gezegenlerin toplamından daha kütlelidir."
+ },
+ {
+  "id": "b038",
+  "cat": "Uzay",
+  "level": "kolay",
+  "q": "Dünya'nın doğal uydusu hangisidir?",
+  "opts": [
+   "Ay",
+   "Mars",
+   "Venüs"
+  ],
+  "ans": 0,
+  "fact": "Ay, Dünya'nın tek doğal uydusudur."
+ },
+ {
+  "id": "b039",
+  "cat": "Uzay",
+  "level": "orta",
+  "q": "Güneş'e en yakın gezegen hangisidir?",
+  "opts": [
+   "Venüs",
+   "Merkür",
+   "Mars"
+  ],
+  "ans": 1,
+  "fact": "Merkür, Güneş'e en yakın ve en küçük gezegendir."
+ },
+ {
+  "id": "b040",
+  "cat": "Uzay",
+  "level": "orta",
+  "q": "İnsanı ilk kez Ay'a götüren uzay görevi hangisidir?",
+  "opts": [
+   "Apollo 11",
+   "Vostok 1",
+   "Gemini 4"
+  ],
+  "ans": 0,
+  "fact": "Apollo 11, Temmuz 1969'da Ay'a iniş yaptı."
+ },
+ {
+  "id": "b041",
+  "cat": "Uzay",
+  "level": "zor",
+  "q": "Mars'ın kaç doğal uydusu vardır?",
+  "opts": [
+   "1",
+   "2",
+   "4"
+  ],
+  "ans": 1,
+  "fact": "Mars'ın Phobos ve Deimos adlı iki küçük uydusu vardır."
+ },
+ {
+  "id": "b042",
+  "cat": "Uzay",
+  "level": "zor",
+  "q": "Yuri Gagarin uzaya hangi yılda çıktı?",
+  "opts": [
+   "1957",
+   "1961",
+   "1969"
+  ],
+  "ans": 1,
+  "fact": "Yuri Gagarin, 12 Nisan 1961'de uzaya çıkan ilk insan oldu."
+ },
+ {
+  "id": "b043",
+  "cat": "Matematik",
+  "level": "kolay",
+  "q": "Bir üçgenin iç açıları toplamı kaç derecedir?",
+  "opts": [
+   "90",
+   "180",
+   "360"
+  ],
+  "ans": 1,
+  "fact": "Düzlemdeki her üçgenin iç açıları toplamı 180 derecedir."
+ },
+ {
+  "id": "b044",
+  "cat": "Matematik",
+  "level": "kolay",
+  "q": "Pi sayısının yaklaşık değeri kaçtır?",
+  "opts": [
+   "2,14",
+   "3,14",
+   "4,13"
+  ],
+  "ans": 1,
+  "fact": "Pi, bir çemberin çevresinin çapına oranıdır."
+ },
+ {
+  "id": "b045",
+  "cat": "Matematik",
+  "level": "orta",
+  "q": "En küçük asal sayı hangisidir?",
+  "opts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "ans": 1,
+  "fact": "İki, hem en küçük asal sayıdır hem de tek çift asal sayıdır."
+ },
+ {
+  "id": "b046",
+  "cat": "Matematik",
+  "level": "orta",
+  "q": "Sıfır faktöriyel kaça eşittir?",
+  "opts": [
+   "0",
+   "1",
+   "Tanımsız"
+  ],
+  "ans": 1,
+  "fact": "Matematikte sıfır faktöriyel, bire eşit kabul edilir."
+ },
+ {
+  "id": "b047",
+  "cat": "Matematik",
+  "level": "zor",
+  "q": "1'den 100'e kadar olan sayıların toplamı kaçtır?",
+  "opts": [
+   "5000",
+   "5050",
+   "5500"
+  ],
+  "ans": 1,
+  "fact": "Gauss'a atfedilen yöntemle toplam 5050 bulunur."
+ },
+ {
+  "id": "b048",
+  "cat": "Matematik",
+  "level": "zor",
+  "q": "Bir küpün kaç kenarı vardır?",
+  "opts": [
+   "8",
+   "12",
+   "6"
+  ],
+  "ans": 1,
+  "fact": "Bir küpün 6 yüzü, 12 kenarı ve 8 köşesi vardır."
+ },
+ {
+  "id": "b049",
+  "cat": "Doğa ve Hayvanlar",
+  "level": "kolay",
+  "q": "Dünyanın en büyük kara hayvanı hangisidir?",
+  "opts": [
+   "Zürafa",
+   "Afrika fili",
+   "Gergedan"
+  ],
+  "ans": 1,
+  "fact": "Afrika fili, 6 tona kadar ağırlığa ulaşabilir."
+ },
+ {
+  "id": "b050",
+  "cat": "Doğa ve Hayvanlar",
+  "level": "kolay",
+  "q": "Arılar hangi besini üretir?",
+  "opts": [
+   "Süt",
+   "Bal",
+   "Yağ"
+  ],
+  "ans": 1,
+  "fact": "Arılar, çiçek nektarından bal üretir."
+ },
+ {
+  "id": "b051",
+  "cat": "Doğa ve Hayvanlar",
+  "level": "orta",
+  "q": "Yunus hangi hayvan grubundandır?",
+  "opts": [
+   "Balık",
+   "Memeli",
+   "Sürüngen"
+  ],
+  "ans": 1,
+  "fact": "Yunuslar akciğerle nefes alan ve yavrularını emziren memelilerdir."
+ },
+ {
+  "id": "b052",
+  "cat": "Doğa ve Hayvanlar",
+  "level": "orta",
+  "q": "Dünyanın en büyük canlı hayvanı hangisidir?",
+  "opts": [
+   "Afrika fili",
+   "Mavi balina",
+   "Köpekbalığı"
+  ],
+  "ans": 1,
+  "fact": "Mavi balina, yaklaşık 30 metre uzunluğa ulaşabilir."
+ },
+ {
+  "id": "b053",
+  "cat": "Doğa ve Hayvanlar",
+  "level": "zor",
+  "q": "Dünyanın en hızlı kara hayvanı hangisidir?",
+  "opts": [
+   "Aslan",
+   "Çita",
+   "Zebra"
+  ],
+  "ans": 1,
+  "fact": "Çita, kısa mesafede saatte 100 kilometreyi aşan hıza çıkabilir."
+ },
+ {
+  "id": "b054",
+  "cat": "Doğa ve Hayvanlar",
+  "level": "zor",
+  "q": "Bir ahtapotun kaç kalbi vardır?",
+  "opts": [
+   "1",
+   "3",
+   "8"
+  ],
+  "ans": 1,
+  "fact": "Ahtapotun, biri vücuda ikisi solungaçlara kan pompalayan üç kalbi vardır."
+ },
+ {
+  "id": "b055",
+  "cat": "Zekâ ve Mantık",
+  "level": "kolay",
+  "q": "Bir çiftçinin 17 koyunu var. 9 tanesi hariç hepsi ölüyor. Kaç koyun kalır?",
+  "opts": [
+   "8",
+   "9",
+   "17"
+  ],
+  "ans": 1,
+  "fact": "Dokuz hariç hepsi öldüğüne göre geriye dokuz koyun kalır."
+ },
+ {
+  "id": "b056",
+  "cat": "Zekâ ve Mantık",
+  "level": "orta",
+  "q": "Ali'nin annesinin üç çocuğu var: Nisan, Mayıs ve ... Üçüncü çocuğun adı nedir?",
+  "opts": [
+   "Haziran",
+   "Ali",
+   "Temmuz"
+  ],
+  "ans": 1,
+  "fact": "Ali'nin annesinin çocuklarından biri elbette Ali'dir."
+ },
+ {
+  "id": "b057",
+  "cat": "Zekâ ve Mantık",
+  "level": "zor",
+  "q": "Karanlık bir odaya elinde tek kibritle giriyorsun. Odada mum, gaz lambası ve şömine var. Önce neyi yakarsın?",
+  "opts": [
+   "Mum",
+   "Kibriti",
+   "Gaz lambası"
+  ],
+  "ans": 1,
+  "fact": "Hiçbir şeyi yakmadan önce kibriti yakmak gerekir."
+ }
+]
