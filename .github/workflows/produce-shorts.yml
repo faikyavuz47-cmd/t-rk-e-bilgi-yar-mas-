@@ -23,9 +23,9 @@ jobs:
     timeout-minutes: 120
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -37,11 +37,11 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Piper Türkçe ses modeli
-        continue-on-error: true
         run: |
           mkdir -p models
-          curl -fL --retry 3 -o models/tr_TR-fettah-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/fettah/medium/tr_TR-fettah-medium.onnx
-          curl -fL --retry 3 -o models/tr_TR-fettah-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/fettah/medium/tr_TR-fettah-medium.onnx.json
+          base=https://huggingface.co/Derur/piper-tts-models/resolve/main/tr/fettah
+          curl -fL --retry 3 -o models/tr_TR-fettah-medium.onnx "$base/tr_TR-fettah-medium.onnx"
+          curl -fL --retry 3 -o models/tr_TR-fettah-medium.onnx.json "$base/tr_TR-fettah-medium.onnx.json"
 
       - name: Videoları üret
         env:
