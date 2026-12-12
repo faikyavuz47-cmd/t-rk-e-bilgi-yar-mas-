@@ -1,0 +1,52 @@
+{
+ "next_no": 4,
+ "used": [
+  "b043",
+  "b028",
+  "b053",
+  "b019",
+  "b034",
+  "b042",
+  "b044",
+  "b010",
+  "b030"
+ ],
+ "videos": [
+  {
+   "no": 1,
+   "file": "Shorts 1.mp4",
+   "voice": "edge:tr-TR-EmelNeural",
+   "duration": 62.53,
+   "questions": [
+    "b043",
+    "b028",
+    "b053"
+   ],
+   "ts": 1797112772
+  },
+  {
+   "no": 2,
+   "file": "Shorts 2.mp4",
+   "voice": "edge:tr-TR-AhmetNeural",
+   "duration": 67.77,
+   "questions": [
+    "b019",
+    "b034",
+    "b042"
+   ],
+   "ts": 1797112862
+  },
+  {
+   "no": 3,
+   "file": "Shorts 3.mp4",
+   "voice": "edge:tr-TR-AhmetNeural",
+   "duration": 77.3,
+   "questions": [
+    "b044",
+    "b010",
+    "b030"
+   ],
+   "ts": 1797112956
+  }
+ ]
+}
