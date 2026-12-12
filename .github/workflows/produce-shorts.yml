@@ -1,3 +1,4 @@
+
 name: produce-shorts
 
 on:
@@ -39,11 +40,8 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p models
-          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR
-          for v in dfki/medium/tr_TR-dfki-medium fettah/medium/tr_TR-fettah-medium; do
-            curl -fsSL -o models/$(basename $v).onnx $base/$v.onnx
-            curl -fsSL -o models/$(basename $v).onnx.json $base/$v.onnx.json
-          done
+          curl -fL --retry 3 -o models/tr_TR-fettah-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/fettah/medium/tr_TR-fettah-medium.onnx
+          curl -fL --retry 3 -o models/tr_TR-fettah-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/fettah/medium/tr_TR-fettah-medium.onnx.json
 
       - name: Videoları üret
         env:
