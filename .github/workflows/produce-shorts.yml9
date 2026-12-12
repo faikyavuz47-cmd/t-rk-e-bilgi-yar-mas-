@@ -1,0 +1,69 @@
+
+name: produce-shorts
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      max_videos:
+        description: "Bu çalıştırmada üretilecek video sayısı"
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: produce-shorts
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Sistem paketleri
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Python paketleri
+        run: pip install -r requirements.txt
+
+      - name: Piper Türkçe ses modeli
+        continue-on-error: true
+        run: |
+          mkdir -p models
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR
+          for v in dfki/medium/tr_TR-dfki-medium fettah/medium/tr_TR-fettah-medium; do
+            curl -fsSL -o models/$(basename $v).onnx $base/$v.onnx
+            curl -fsSL -o models/$(basename $v).onnx.json $base/$v.onnx.json
+          done
+
+      - name: Videoları üret
+        env:
+          ALLOW_FALLBACK_TTS: "0"
+        run: python run_batch.py --max-videos "${{ github.event.inputs.max_videos || '3' }}" --time-budget-min 100
+
+      - name: Release'e yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          files=(out/new/*.mp4 out/new/*.json)
+          if [ ${#files[@]} -eq 0 ]; then echo "Yüklenecek yeni video yok."; exit 0; fi
+          gh release view shorts-videos >/dev/null 2>&1 || gh release create shorts-videos --title "Shorts videoları" --notes "Otomatik üretilen videolar"
+          gh release upload shorts-videos "${files[@]}" --clobber
+
+      - name: Durumu kaydet
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add state.json || true
+          git diff --cached --quiet || (git commit -m "state: üretim kaydı" && git pull --rebase -q && git push)
