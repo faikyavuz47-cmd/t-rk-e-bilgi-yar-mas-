@@ -1,3 +1,4 @@
+
 """Soru havuzu: elle doğrulanmış banka + hesaplanarak üretilen (doğruluğu garanti) matematik/mantık soruları."""
 import json, os, random, hashlib, itertools
 from trtext import num2tr
@@ -71,33 +72,42 @@ def validate(d):
     assert len(d["opts"]) == 3 and len(set(d["opts"])) == 3 and 0 <= d["ans"] < 3, d
     assert d["level"] in ("kolay", "orta", "zor") and d["cat"] in CATS, d
 
-def pick_three(used, seed):
-    """kolay, orta, zor – farklı kategorilerden, daha önce kullanılmamış sorular."""
+def pick_five(used, seed):
+    """2 kolay, 2 orta, 1 zor – farklı kategorilerden, daha önce kullanılmamış sorular."""
     rng = random.Random(seed)
     P = [d for d in pool() if d["id"] not in used]
     chosen, cats = [], set()
-    for lvl in ("kolay", "orta", "zor"):
-        cand = [d for d in P if d["level"] == lvl and d["cat"] not in cats]
-        if not cand: return None
-        # kategoriyi eşit olasılıkla seç (matematik havuzu büyük diye baskın olmasın)
-        cat = rng.choice(sorted({d["cat"] for d in cand}))
-        d = rng.choice([x for x in cand if x["cat"] == cat])
-        validate(d); chosen.append(d); cats.add(cat)
+
+    for lvl, count in (("kolay", 2), ("orta", 2), ("zor", 1)):
+        for _ in range(count):
+            cand = [d for d in P if d["level"] == lvl and d["cat"] not in cats]
+            if not cand:
+                return None
+            cat = rng.choice(sorted({d["cat"] for d in cand}))
+            d = rng.choice([x for x in cand if x["cat"] == cat])
+            validate(d)
+            chosen.append(d)
+            cats.add(cat)
+            P.remove(d)
+
     return chosen
 
 if __name__ == "__main__":
     p = pool()
-    for d in p: validate(d)
+    for d in p:
+        validate(d)
     from collections import Counter
     print("toplam soru:", len(p), Counter(d["level"] for d in p))
-    q = pick_three(set(), 1)
-    for d in q: print(d["level"], d["cat"], d["q"], d["opts"], d["ans"])
-    # üretilen soruların doğruluğu: bağımsız yeniden hesap
+    q = pick_five(set(), 1)
+    for d in q:
+        print(d["level"], d["cat"], d["q"], d["opts"], d["ans"])
     import re
     bad = 0
     for d in p:
         m = re.match(r"(\d+) × (\d+) kaçtır", d["q"])
-        if m and int(d["opts"][d["ans"]]) != int(m[1]) * int(m[2]): bad += 1
+        if m and int(d["opts"][d["ans"]]) != int(m[1]) * int(m[2]):
+            bad += 1
         m = re.match(r"(\d+) sayısının %(\d+)'i", d["q"])
-        if m and int(d["opts"][d["ans"]]) * 100 != int(m[1]) * int(m[2]): bad += 1
+        if m and int(d["opts"][d["ans"]]) * 100 != int(m[1]) * int(m[2]):
+            bad += 1
     print("hatalı üretilmiş soru:", bad)
