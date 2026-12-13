@@ -1,5 +1,5 @@
 {
- "next_no": 22,
+ "next_no": 23,
  "used": [
   "b043",
   "b028",
@@ -87,7 +87,12 @@
   "g04a678f7",
   "ga0241579",
   "ga6879f25",
-  "gf404f72b"
+  "gf404f72b",
+  "gc056a6ec",
+  "g164a5671",
+  "g376dcca1",
+  "b045",
+  "gb77ab213"
  ],
  "videos": [
   {
@@ -365,6 +370,20 @@
     "gf404f72b"
    ],
    "ts": 1797182620
+  },
+  {
+   "no": 22,
+   "file": "Shorts 22.mp4",
+   "voice": "edge:tr-TR-EmelNeural",
+   "duration": 87.17,
+   "questions": [
+    "gc056a6ec",
+    "g164a5671",
+    "g376dcca1",
+    "b045",
+    "gb77ab213"
+   ],
+   "ts": 1797196396
   }
  ]
 }
