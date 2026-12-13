@@ -1,113 +1,304 @@
 
-"""Soru havuzu: elle doğrulanmış banka + hesaplanarak üretilen (doğruluğu garanti) matematik/mantık soruları."""
-import json, os, random, hashlib, itertools
+"""Soru havuzu: doğrulanmış banka + otomatik hesaplanan matematik ve mantık soruları."""
+import json
+import os
+import random
+import hashlib
+import itertools
+
 from trtext import num2tr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CATS = ["Genel Kültür", "Tarih", "Coğrafya", "Bilim", "Teknoloji", "Uzay", "Matematik",
-        "Doğa ve Hayvanlar", "Zekâ ve Mantık", "Dünya Tarihi"]
+
+CATS = [
+    "Genel Kültür", "Tarih", "Coğrafya", "Bilim", "Teknoloji",
+    "Uzay", "Matematik", "Doğa ve Hayvanlar",
+    "Zekâ ve Mantık", "Dünya Tarihi"
+]
+
 
 def _mk(cat, level, q, correct, wrongs, fact, sq=None, so=None, rng=None):
     rng = rng or random.Random(q)
     opts = [correct] + list(wrongs)
     rng.shuffle(opts)
-    d = dict(id="g" + hashlib.md5(q.encode()).hexdigest()[:8], cat=cat, level=level, q=q,
-             opts=[str(o) for o in opts], ans=opts.index(correct), fact=fact)
-    if sq: d["sq"] = sq
-    if so: d["so"] = so
+
+    d = dict(
+        id="g" + hashlib.md5(q.encode()).hexdigest()[:8],
+        cat=cat,
+        level=level,
+        q=q,
+        opts=[str(o) for o in opts],
+        ans=opts.index(correct),
+        fact=fact
+    )
+
+    if sq:
+        d["sq"] = sq
+    if so:
+        d["so"] = so
+
     return d
+
 
 def generated():
     out = []
-    # çarpma
+
+    # Çarpma soruları
     for a, b in itertools.product(range(12, 20), range(6, 10)):
         r = a * b
         w = {r + 10, r - 10, r + a, r - b}
         w = [x for x in w if x != r and x > 0]
+
         rng = random.Random(f"m{a}x{b}")
-        out.append(_mk("Matematik", "orta" if r < 110 else "zor", f"{a} × {b} kaçtır?", r, rng.sample(sorted(w), 2),
-                       f"{a} çarpı {b}, {r} eder.", sq=f"{num2tr(a)} çarpı {num2tr(b)} kaçtır?"))
-    # yüzde
+
+        out.append(_mk(
+            "Matematik",
+            "orta" if r < 110 else "zor",
+            f"{a} × {b} kaçtır?",
+            r,
+            rng.sample(sorted(w), 2),
+            f"{a} çarpı {b}, {r} eder.",
+            sq=f"{num2tr(a)} çarpı {num2tr(b)} kaçtır?"
+        ))
+
+    # Yüzde soruları
     for n, p in itertools.product(range(40, 401, 20), (10, 15, 20, 25, 50)):
         r = n * p / 100
-        if r != int(r): continue
+
+        if r != int(r):
+            continue
+
         r = int(r)
         rng = random.Random(f"p{n}{p}")
-        w = rng.sample([x for x in {r + 5, r - 5, r * 2, r + 10, max(1, r // 2)} if x != r and x > 0], 2)
-        out.append(_mk("Matematik", "orta", f"{n} sayısının %{p}'i kaçtır?", r, w,
-                       f"{n} sayısının yüzde {p}'i {r} eder.", sq=f"{num2tr(n)} sayısının yüzde {num2tr(p)}'i kaçtır?"))
-    # diziler
+
+        wrongs = [
+            x for x in {r + 5, r - 5, r * 2, r + 10, max(1, r // 2)}
+            if x != r and x > 0
+        ]
+
+        out.append(_mk(
+            "Matematik",
+            "orta",
+            f"{n} sayısının %{p}'i kaçtır?",
+            r,
+            rng.sample(wrongs, 2),
+            f"{n} sayısının yüzde {p}'i {r} eder.",
+            sq=f"{num2tr(n)} sayısının yüzde {num2tr(p)}'i kaçtır?"
+        ))
+
+    # Sayı dizileri
     def seq_q(level, terms, nxt, rule):
         shown = ", ".join(map(str, terms)) + ", ?"
         spoken = ", ".join(num2tr(t) for t in terms)
+
         rng = random.Random(shown)
-        w = rng.sample([x for x in {nxt + 1, nxt - 1, nxt + 2, nxt * 2 - terms[-1], nxt + 3} if x != nxt and x > 0], 2)
-        return _mk("Zekâ ve Mantık", level, f"Dizinin sonraki sayısı kaçtır? {shown}", nxt, w,
-                   f"Kural: {rule}. Sonraki sayı {nxt}.",
-                   sq=f"Dizinin sonraki sayısı kaçtır? {spoken}, ve sonrası?")
+
+        wrongs = [
+            x for x in {
+                nxt + 1,
+                nxt - 1,
+                nxt + 2,
+                nxt * 2 - terms[-1],
+                nxt + 3
+            }
+            if x != nxt and x > 0
+        ]
+
+        return _mk(
+            "Zekâ ve Mantık",
+            level,
+            f"Dizinin sonraki sayısı kaçtır? {shown}",
+            nxt,
+            rng.sample(wrongs, 2),
+            f"Kural: {rule}. Sonraki sayı {nxt}.",
+            sq=f"Dizinin sonraki sayısı kaçtır? {spoken}, ve sonrası?"
+        )
+
+    # Artan sayılar
     for s, d in itertools.product(range(2, 12), range(2, 9)):
-        t = [s + d * i for i in range(4)]
-        out.append(seq_q("kolay", t, s + 4 * d, f"her adımda {d} eklenir"))
+        terms = [s + d * i for i in range(4)]
+        out.append(seq_q(
+            "kolay", terms, s + 4 * d,
+            f"her adımda {d} eklenir"
+        ))
+
+    # Çarpılarak ilerleyen diziler
     for s, r in itertools.product(range(1, 6), (2, 3)):
-        t = [s * r ** i for i in range(4)]
-        out.append(seq_q("orta", t, s * r ** 4, f"her sayı {r} ile çarpılır"))
+        terms = [s * r ** i for i in range(4)]
+        out.append(seq_q(
+            "orta", terms, s * r ** 4,
+            f"her sayı {r} ile çarpılır"
+        ))
+
+    # Kare sayılar
     for k in range(1, 7):
-        out.append(seq_q("zor", [(k + i) ** 2 for i in range(4)], (k + 4) ** 2, "sayıların kareleri"))
+        terms = [(k + i) ** 2 for i in range(4)]
+        out.append(seq_q(
+            "zor", terms, (k + 4) ** 2,
+            "sayıların kareleri"
+        ))
+
+    # Üçgensel sayılar
     for k in range(1, 6):
-        t = [(k + i) * (k + i + 1) // 2 for i in range(4)]
-        out.append(seq_q("zor", t, (k + 4) * (k + 5) // 2, "üçgensel sayılar, farklar birer artar"))
+        terms = [
+            (k + i) * (k + i + 1) // 2
+            for i in range(4)
+        ]
+
+        out.append(seq_q(
+            "zor", terms,
+            (k + 4) * (k + 5) // 2,
+            "üçgensel sayılar, farklar birer artar"
+        ))
+
     return out
+
 
 def bank():
-    return json.load(open(os.path.join(HERE, "..", "data", "bank.json"), encoding="utf-8"))
+    path = os.path.join(HERE, "..", "data", "bank.json")
+
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
 
 def pool():
-    seen, out = set(), []
+    seen = set()
+    out = []
+
     for d in bank() + generated():
-        if d["id"] in seen: continue
-        seen.add(d["id"]); out.append(d)
+        if d["id"] in seen:
+            continue
+
+        seen.add(d["id"])
+        out.append(d)
+
     return out
 
+
 def validate(d):
-    assert len(d["opts"]) == 3 and len(set(d["opts"])) == 3 and 0 <= d["ans"] < 3, d
-    assert d["level"] in ("kolay", "orta", "zor") and d["cat"] in CATS, d
+    assert len(d["opts"]) == 3, d
+    assert len(set(d["opts"])) == 3, d
+    assert 0 <= d["ans"] < 3, d
+    assert d["level"] in ("kolay", "orta", "zor"), d
+    assert d["cat"] in CATS, d
+
 
 def pick_five(used, seed):
-    """2 kolay, 2 orta, 1 zor – farklı kategorilerden, daha önce kullanılmamış sorular."""
-    rng = random.Random(seed)
-    P = [d for d in pool() if d["id"] not in used]
-    chosen, cats = [], set()
+    """
+    Her videoya:
+    2 kolay, 2 orta, 1 zor soru seçer.
 
-    for lvl, count in (("kolay", 2), ("orta", 2), ("zor", 1)):
+    Önce farklı kategorileri tercih eder.
+    Yeterli kategori yoksa aynı kategoriden başka sorular seçebilir.
+    Kullanılmış soruları tekrar seçmez.
+    """
+
+    rng = random.Random(seed)
+
+    P = [
+        d for d in pool()
+        if d["id"] not in used
+    ]
+
+    chosen = []
+    category_counts = {}
+
+    for level, count in (
+        ("kolay", 2),
+        ("orta", 2),
+        ("zor", 1)
+    ):
         for _ in range(count):
-            cand = [d for d in P if d["level"] == lvl and d["cat"] not in cats]
-            if not cand:
+
+            candidates = [
+                d for d in P
+                if d["level"] == level
+            ]
+
+            if not candidates:
                 return None
-            cat = rng.choice(sorted({d["cat"] for d in cand}))
-            d = rng.choice([x for x in cand if x["cat"] == cat])
-            validate(d)
-            chosen.append(d)
-            cats.add(cat)
-            P.remove(d)
+
+            # Önce daha az kullanılmış kategorileri tercih et.
+            category_counts_available = {}
+
+            for d in candidates:
+                category_counts_available[d["cat"]] = (
+                    category_counts.get(d["cat"], 0)
+                )
+
+            min_count = min(category_counts_available.values())
+
+            preferred_categories = [
+                cat for cat, amount in category_counts_available.items()
+                if amount == min_count
+            ]
+
+            selected_category = rng.choice(
+                sorted(preferred_categories)
+            )
+
+            category_candidates = [
+                d for d in candidates
+                if d["cat"] == selected_category
+            ]
+
+            question = rng.choice(category_candidates)
+
+            validate(question)
+
+            chosen.append(question)
+            category_counts[question["cat"]] = (
+                category_counts.get(question["cat"], 0) + 1
+            )
+
+            P.remove(question)
 
     return chosen
 
+
 if __name__ == "__main__":
-    p = pool()
-    for d in p:
-        validate(d)
     from collections import Counter
-    print("toplam soru:", len(p), Counter(d["level"] for d in p))
-    q = pick_five(set(), 1)
-    for d in q:
-        print(d["level"], d["cat"], d["q"], d["opts"], d["ans"])
-    import re
-    bad = 0
-    for d in p:
-        m = re.match(r"(\d+) × (\d+) kaçtır", d["q"])
-        if m and int(d["opts"][d["ans"]]) != int(m[1]) * int(m[2]):
-            bad += 1
-        m = re.match(r"(\d+) sayısının %(\d+)'i", d["q"])
-        if m and int(d["opts"][d["ans"]]) * 100 != int(m[1]) * int(m[2]):
-            bad += 1
-    print("hatalı üretilmiş soru:", bad)
+
+    questions = pool()
+
+    for question in questions:
+        validate(question)
+
+    print("Toplam soru:", len(questions))
+    print("Zorluk dağılımı:", Counter(
+        q["level"] for q in questions
+    ))
+
+    selected = pick_five(set(), 1)
+
+    if selected is None:
+        print("Beş uygun soru seçilemedi.")
+    else:
+        print("\nTest için seçilen sorular:")
+
+        for q in selected:
+            print(
+                q["level"],
+                q["cat"],
+                q["q"],
+                q["opts"],
+                q["ans"]
+            )
+
+    print("\nTekrarsız seçim testi:")
+
+    used = set()
+
+    for i in range(10):
+        selected = pick_five(used, i + 100)
+
+        if selected is None:
+            print(f"{i + 1}. video: Yeterli soru yok.")
+            break
+
+        used.update(q["id"] for q in selected)
+
+        print(
+            f"{i + 1}. video: 5 soru seçildi. "
+            f"Toplam kullanılan: {len(used)}"
+        )
