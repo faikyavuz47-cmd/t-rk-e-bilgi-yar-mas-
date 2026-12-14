@@ -31,12 +31,19 @@ CLOSING = (
     "ve yeni sorular için takip etmeyi unutma!"
 )
 
-# Hedef süre ve kesin üst sınır
 MAX_PREF = 90.0
 MAX_HARD = 95.0
-
-# Geri sayım süresi
 COUNTDOWN = 3.0
+
+
+class DurationTooLong(RuntimeError):
+    """Eksiksiz seslendirmeyle 95 saniyeye sığmayan video."""
+    def __init__(self, duration):
+        self.duration = float(duration)
+        super().__init__(
+            f"Video {duration:.1f} saniye; "
+            f"izin verilen üst sınır {MAX_HARD:.0f} saniye."
+        )
 
 
 def chunk_caption(text, t0, dur):
@@ -74,10 +81,12 @@ def build_clips(qs, voice, with_fact):
     """Konuşma parçalarını eksiksiz hazırlar."""
 
     def say(disp, spoken):
-        return dict(
-            disp=disp,
-            wav=voice.say(speak_prep(spoken))
-        )
+        audio = voice.say(speak_prep(spoken))
+
+        if audio is None or len(audio) == 0:
+            raise RuntimeError("Ses motoru boş ses üretti.")
+
+        return dict(disp=disp, wav=audio)
 
     clips = {
         "intro": say(
@@ -94,7 +103,6 @@ def build_clips(qs, voice, with_fact):
             qtxt + q.get("sq", q["q"])
         )
 
-        # Seçenekler sessiz gösterilir.
         clips[f"o{i}"] = dict(
             disp=(
                 "A: " + q["opts"][0]
@@ -155,7 +163,6 @@ def timeline(qs, clips, cd):
     for i, q in enumerate(qs):
         Q = dict(data=q)
 
-        # Soru ve eksiksiz seslendirme
         a = dur(clips[f"q{i}"]) + 0.4
 
         Q["tq"] = (t, t + a)
@@ -163,9 +170,7 @@ def timeline(qs, clips, cd):
 
         t += a
 
-        # Cevap seçenekleri ekranda gösterilir.
         a = 3.0
-
         Q["to"] = (t, t + a)
 
         TL["caps"] += chunk_caption(
@@ -176,7 +181,6 @@ def timeline(qs, clips, cd):
 
         t += a
 
-        # Geri sayım
         Q["tc"] = (t, t + cd)
 
         TL["audio"].append(
@@ -185,7 +189,6 @@ def timeline(qs, clips, cd):
 
         t += cd
 
-        # Doğru cevap ve açıklama
         a = max(2.5, dur(clips[f"r{i}"]) + 0.45)
 
         Q["tr"] = (t, t + a)
@@ -241,14 +244,25 @@ def mix_audio(TL, seed, path):
     )
 
     N = m.N
-    voice = np.zeros(N)
+    voice = np.zeros(N, dtype=np.float32)
 
     for t, w in TL["audio"]:
         i = int(t * SR)
+
+        if i >= N:
+            continue
+
+        w = np.asarray(w, dtype=np.float32)
         w = w[:max(0, N - i)]
+
         voice[i:i + len(w)] += w
 
-    voice /= max(np.abs(voice).max(), 1e-6) / 0.9
+    peak = float(np.abs(voice).max())
+
+    if peak < 1e-6:
+        raise RuntimeError("Ses miksinde konuşma sesi bulunamadı.")
+
+    voice *= 0.9 / peak
 
     env = np.abs(voice)
     env = np.convolve(
@@ -267,15 +281,17 @@ def mix_audio(TL, seed, path):
 
     duck = 1 - 0.55 * np.clip(env / 0.15, 0, 1)
 
-    fo = int(0.6 * SR)
+    fo = min(int(0.6 * SR), N)
 
-    fade = np.ones(N)
-    fade[-fo:] = np.linspace(1, 0, fo)
-    fade[:int(0.03 * SR)] = np.linspace(
-        0,
-        1,
-        int(0.03 * SR)
-    )
+    fade = np.ones(N, dtype=np.float32)
+
+    if fo > 0:
+        fade[-fo:] = np.linspace(1, 0, fo)
+
+    fi = min(int(0.03 * SR), N)
+
+    if fi > 0:
+        fade[:fi] = np.linspace(0, 1, fi)
 
     L = (m.L * duck * 0.75 + voice * 0.95) * fade
     R = (m.R * duck * 0.75 + voice * 0.95) * fade
@@ -297,6 +313,8 @@ def render_video(TL, seed, wav, out):
     render.setup(TL, seed)
 
     n = int(round(TL["dur"] * FPS))
+
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 
     cmd = [
         "ffmpeg", "-y", "-loglevel", "error",
@@ -323,13 +341,22 @@ def render_video(TL, seed, wav, out):
         stdin=subprocess.PIPE
     )
 
-    for i in range(n):
-        p.stdin.write(render.frame(i).tobytes())
+    try:
+        for i in range(n):
+            frame = render.frame(i)
+            p.stdin.write(frame.tobytes())
 
-    p.stdin.close()
+        p.stdin.close()
+
+    except Exception:
+        if p.stdin and not p.stdin.closed:
+            p.stdin.close()
+
+        p.wait()
+        raise
 
     if p.wait() != 0:
-        raise RuntimeError("ffmpeg başarısız")
+        raise RuntimeError("FFmpeg video oluşturamadı.")
 
 
 def produce(no, qs, out_path, work_dir, model_dir="models"):
@@ -345,15 +372,13 @@ def produce(no, qs, out_path, work_dir, model_dir="models"):
 
     best = None
 
-    # Önce açıklamalı, süre yetmezse açıklamasız dene.
-    for cd, fact in (
-        (COUNTDOWN, True),
-        (COUNTDOWN, False)
-    ):
+    # Önce açıklamalı, sonra açıklamasız dene.
+    # Hiçbir konuşma parçası kesilmez.
+    for fact in (True, False):
         clips = build_clips(qs, voice, fact)
-        TL = timeline(qs, clips, cd)
+        TL = timeline(qs, clips, COUNTDOWN)
 
-        best = (TL, clips, cd, fact)
+        best = (TL, clips, fact)
 
         print(
             f"Süre kontrolü: {TL['dur']:.1f}s "
@@ -363,13 +388,10 @@ def produce(no, qs, out_path, work_dir, model_dir="models"):
         if TL["dur"] <= MAX_PREF:
             break
 
-    TL, clips, cd, fact = best
+    TL, clips, fact = best
 
     if TL["dur"] > MAX_HARD:
-        raise RuntimeError(
-            f"Video çok uzun: {TL['dur']:.1f}s "
-            f"(izin verilen üst sınır: {MAX_HARD:.0f}s)"
-        )
+        raise DurationTooLong(TL["dur"])
 
     os.makedirs(work_dir, exist_ok=True)
 
@@ -396,7 +418,7 @@ def produce(no, qs, out_path, work_dir, model_dir="models"):
         no=no,
         file=os.path.basename(out_path),
         duration=round(TL["dur"], 2),
-        countdown=cd,
+        countdown=COUNTDOWN,
         fact=fact,
         voice=voice.label,
         theme=render.TH["brand"],
