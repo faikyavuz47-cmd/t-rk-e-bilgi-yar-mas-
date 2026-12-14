@@ -146,7 +146,7 @@ def _extra_questions():
         ("Doğa ve Hayvanlar", "orta", "Bir örümceğin kaç bacağı vardır?", ["Altı", "Sekiz", "On"], 1, "Örümceklerin sekiz bacağı bulunur."),
         ("Doğa ve Hayvanlar", "kolay", "Koalaların doğal yaşam alanı hangi ülkedir?", ["Avustralya", "Kanada", "Mısır"], 0, "Koalalar Avustralya'ya özgüdür."),
         ("Doğa ve Hayvanlar", "orta", "Yarasalar hangi hayvan grubuna girer?", ["Kuşlar", "Memeliler", "Sürüngenler"], 1, "Yarasalar uçabilen memelilerdir."),
-        ("Doğa ve Hayvanlar", "kolay", "Bir tırtıl hangi canlıya dönüşür?", ["Kelebek", "Kurbağa", "Arı"], 0, "Birçok tırtıl gelişimini tamamlayınca kelebeğe dönüşür."),
+        ("Doğa ve Hayvanlar", "kolay", "Kelebeklerin larva evresine ne ad verilir?", ["Tırtıl", "Koza", "Yumurta"], 0, "Kelebeklerin larva evresine tırtıl denir."),
         ("Doğa ve Hayvanlar", "orta", "Kutup ayıları doğal olarak hangi bölgede yaşar?", ["Antarktika", "Arktik", "Sahra"], 1, "Kutup ayıları Kuzey Kutbu çevresindeki Arktik bölgede yaşar."),
         ("Doğa ve Hayvanlar", "kolay", "Kurbağalar hangi hayvan sınıfına girer?", ["Amfibiler", "Memeliler", "Kuşlar"], 0, "Kurbağalar iki yaşamlılar olarak da bilinen amfibidir."),
         ("Doğa ve Hayvanlar", "orta", "Arıların çiçekler arasında polen taşımasına ne denir?", ["Tozlaşma", "Solunum", "Çimlenme"], 0, "Arılar polen taşıyarak tozlaşmaya yardımcı olur."),
@@ -204,7 +204,7 @@ def validate(q):
     if not all(isinstance(x, str) and x.strip() for x in q["opts"]):
         return False
 
-    if not isinstance(q["ans"], int) or not 0 <= q["ans] < 3:
+    if not isinstance(q["ans"], int) or not 0 <= q["ans"] < 3:
         return False
 
     if q["level"] not in LEVELS:
