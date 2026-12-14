@@ -50,7 +50,6 @@ def generated():
         w = [x for x in w if x != r and x > 0]
 
         rng = random.Random(f"m{a}x{b}")
-
         out.append(_mk(
             "Matematik",
             "orta" if r < 110 else "zor",
@@ -183,13 +182,18 @@ def validate(d):
     assert d["cat"] in CATS, d
 
 
-def pick_five(used, seed):
+def pick_five(used, seed, video_no=1):
     """
-    Her videoya:
-    2 kolay, 2 orta, 1 zor soru seçer.
+    Her videoya 5 soru seçer:
+    2 kolay, 2 orta, 1 zor.
 
-    Önce farklı kategorileri tercih eder.
-    Yeterli kategori yoksa aynı kategoriden başka sorular seçebilir.
+    Sadece 5'in katı olan video numaralarında
+    tam 1 matematik sorusu seçer.
+
+    Diğer videolarda matematik seçmez.
+    Genel kültür kategorilerini önceliklendirir.
+    Bir videoda en fazla 1 zekâ ve mantık sorusu
+    seçmeye çalışır.
     Kullanılmış soruları tekrar seçmez.
     """
 
@@ -203,22 +207,75 @@ def pick_five(used, seed):
     chosen = []
     category_counts = {}
 
-    for level, count in (
+    levels = [
         ("kolay", 2),
         ("orta", 2),
         ("zor", 1)
-    ):
-        for _ in range(count):
+    ]
 
+    math_level = None
+
+    # Her beşinci videoda tam bir matematik sorusu.
+    if video_no % 5 == 0:
+        math_candidates = [
+            d for d in P
+            if d["cat"] == "Matematik"
+        ]
+
+        if not math_candidates:
+            print("Bu video için kullanılmamış matematik sorusu kalmadı.")
+            return None
+
+        # Öncelik orta, sonra kolay, sonra zor.
+        for level in ("orta", "kolay", "zor"):
             candidates = [
-                d for d in P
+                d for d in math_candidates
                 if d["level"] == level
             ]
 
+            if candidates:
+                math_question = rng.choice(candidates)
+                validate(math_question)
+
+                math_level = level
+                chosen.append(math_question)
+                P.remove(math_question)
+                break
+
+    for level, count in levels:
+
+        # Matematik sorusunun bulunduğu seviyeden
+        # bir soru eksik seç.
+        if level == math_level:
+            count -= 1
+
+        for _ in range(count):
+
+            # Öncelikle matematik dışı soruları al.
+            candidates = [
+                d for d in P
+                if d["level"] == level
+                and d["cat"] != "Matematik"
+                and (
+                    d["cat"] != "Zekâ ve Mantık"
+                    or category_counts.get("Zekâ ve Mantık", 0) < 1
+                )
+            ]
+
+            # Başka uygun kategori kalmadıysa
+            # mantık sorularına da izin ver.
             if not candidates:
+                candidates = [
+                    d for d in P
+                    if d["level"] == level
+                    and d["cat"] != "Matematik"
+                ]
+
+            if not candidates:
+                print(f"{level} seviyesinde yeterli soru bulunamadı.")
                 return None
 
-            # Önce daha az kullanılmış kategorileri tercih et.
+            # Daha az seçilmiş kategorileri önceliklendir.
             category_counts_available = {}
 
             for d in candidates:
@@ -247,11 +304,15 @@ def pick_five(used, seed):
             validate(question)
 
             chosen.append(question)
+
             category_counts[question["cat"]] = (
                 category_counts.get(question["cat"], 0) + 1
             )
 
             P.remove(question)
+
+    if len(chosen) != 5:
+        return None
 
     return chosen
 
@@ -269,36 +330,32 @@ if __name__ == "__main__":
         q["level"] for q in questions
     ))
 
-    selected = pick_five(set(), 1)
-
-    if selected is None:
-        print("Beş uygun soru seçilemedi.")
-    else:
-        print("\nTest için seçilen sorular:")
-
-        for q in selected:
-            print(
-                q["level"],
-                q["cat"],
-                q["q"],
-                q["opts"],
-                q["ans"]
-            )
-
-    print("\nTekrarsız seçim testi:")
+    print("\n10 videoluk seçim testi:")
 
     used = set()
 
     for i in range(10):
-        selected = pick_five(used, i + 100)
+        video_no = i + 1
+        selected = pick_five(
+            used,
+            seed=video_no * 31 + 5,
+            video_no=video_no
+        )
 
         if selected is None:
-            print(f"{i + 1}. video: Yeterli soru yok.")
+            print(f"{video_no}. video: Yeterli soru yok.")
             break
 
         used.update(q["id"] for q in selected)
 
-        print(
-            f"{i + 1}. video: 5 soru seçildi. "
-            f"Toplam kullanılan: {len(used)}"
+        math_count = sum(
+            1 for q in selected
+            if q["cat"] == "Matematik"
         )
+
+        print(
+            f"{video_no}. video: "
+            f"{len(selected)} soru, "
+            f"{math_count} matematik sorusu"
+        )
+
