@@ -35,7 +35,12 @@ def main():
         s = load()
         no = s["next_no"]
 
-        qs = qgen.pick_five(set(s["used"]), seed=no * 31 + 5)
+        qs = qgen.pick_five(
+            set(s["used"]),
+            seed=no * 31 + 5,
+            video_no=no
+        )
+
         if qs is None:
             print("SORU_HAVUZU_BİTTİ: yeni soru eklenene kadar bekleniyor.")
             break
