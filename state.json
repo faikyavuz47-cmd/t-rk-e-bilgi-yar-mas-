@@ -1,5 +1,5 @@
 {
- "next_no": 26,
+ "next_no": 29,
  "used": [
   "b043",
   "b028",
@@ -107,7 +107,22 @@
   "g31f5220e",
   "g7fd54a10",
   "ga07b5071",
-  "g06a93502"
+  "g06a93502",
+  "g3b1f7d54",
+  "gd8de5feb",
+  "g3da7fd68",
+  "gaef88fdc",
+  "ga615432d",
+  "gcde6701f",
+  "g8747ac88",
+  "gd6ab1d4c",
+  "g4f1a70ca",
+  "ga0da3038",
+  "g25483515",
+  "gb488180f",
+  "b057",
+  "gf1bb392e",
+  "gba823b1a"
  ],
  "videos": [
   {
@@ -441,6 +456,48 @@
     "g06a93502"
    ],
    "ts": 1797283598
+  },
+  {
+   "no": 26,
+   "file": "Shorts 26.mp4",
+   "voice": "edge:tr-TR-AhmetNeural",
+   "duration": 83.8,
+   "questions": [
+    "g3b1f7d54",
+    "gd8de5feb",
+    "g3da7fd68",
+    "gaef88fdc",
+    "ga615432d"
+   ],
+   "ts": 1797283955
+  },
+  {
+   "no": 27,
+   "file": "Shorts 27.mp4",
+   "voice": "edge:tr-TR-EmelNeural",
+   "duration": 79.6,
+   "questions": [
+    "gcde6701f",
+    "g8747ac88",
+    "gd6ab1d4c",
+    "g4f1a70ca",
+    "ga0da3038"
+   ],
+   "ts": 1797284053
+  },
+  {
+   "no": 28,
+   "file": "Shorts 28.mp4",
+   "voice": "edge:tr-TR-AhmetNeural",
+   "duration": 88.53,
+   "questions": [
+    "g25483515",
+    "gb488180f",
+    "b057",
+    "gf1bb392e",
+    "gba823b1a"
+   ],
+   "ts": 1797284149
   }
  ]
 }
